@@ -1,1 +1,627 @@
-
+{
+  "meta": {
+    "app": "Peak Love",
+    "panelVersion": "2.5.0",
+    "updated": "2026-02-14",
+    "note": "Kho cấu hình & tiện ích giao diện (aurora). Chỉ hiển thị và lưu cấu hình cục bộ, không can thiệp tiến trình game.",
+    "theme": "Aurora (teal → azure)"
+  },
+  "categories": [
+    {
+      "id": "all",
+      "name": "Tất cả",
+      "icon": "✨"
+    },
+    {
+      "id": "nhan-vat",
+      "name": "Nhân vật",
+      "icon": "🎀"
+    },
+    {
+      "id": "giao-dien",
+      "name": "Giao diện",
+      "icon": "🌷"
+    },
+    {
+      "id": "am-thanh",
+      "name": "Âm thanh",
+      "icon": "🎧"
+    },
+    {
+      "id": "tien-ich",
+      "name": "Tiện ích",
+      "icon": "🍭"
+    },
+    {
+      "id": "he-thong",
+      "name": "Hệ thống",
+      "icon": "⚙️"
+    }
+  ],
+  "items": [
+    {
+      "id": "pl-001",
+      "name": "Peak Love Theme",
+      "category": "giao-dien",
+      "desc": "Bộ màu xanh ngọc – xanh biển cho toàn bộ giao diện: khung, nút bấm, hiệu ứng phát sáng và mặt kính mờ.",
+      "author": "Peak Studio",
+      "version": "2.4.0",
+      "rating": 4.9,
+      "downloads": 128400,
+      "size": "3.2 MB",
+      "status": "online",
+      "icon": "👑",
+      "tags": [
+        "theme",
+        "aurora",
+        "ngọc",
+        "xanh",
+        "giao diện"
+      ],
+      "accent": "#2ee6c3",
+      "config": [
+        {
+          "key": "glow",
+          "label": "Hiệu ứng phát sáng",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "blur",
+          "label": "Độ mờ kính",
+          "type": "slider",
+          "min": 0,
+          "max": 40,
+          "default": 18,
+          "unit": "px"
+        },
+        {
+          "key": "accent",
+          "label": "Tông màu chủ đạo",
+          "type": "select",
+          "options": [
+            "Xanh ngọc",
+            "Xanh biển",
+            "Bạc hà",
+            "Xám lạnh"
+          ],
+          "default": "Xanh ngọc"
+        }
+      ],
+      "changelog": [
+        "Thêm bảng màu Bạc hà",
+        "Tối ưu hiệu ứng glow trên màn 120Hz"
+      ]
+    },
+    {
+      "id": "pl-002",
+      "name": "Crown Avatar Pack",
+      "category": "nhan-vat",
+      "desc": "48 khung avatar vương miện, có thể đổi viền, độ sáng và hiệu ứng lấp lánh theo ý thích.",
+      "author": "Mia Design",
+      "version": "1.8.2",
+      "rating": 4.7,
+      "downloads": 88210,
+      "size": "12.6 MB",
+      "status": "online",
+      "icon": "🎀",
+      "tags": [
+        "avatar",
+        "khung",
+        "vương miện",
+        "nhân vật"
+      ],
+      "accent": "#7ff5dc",
+      "config": [
+        {
+          "key": "sparkle",
+          "label": "Lấp lánh",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "border",
+          "label": "Độ dày viền",
+          "type": "slider",
+          "min": 1,
+          "max": 8,
+          "default": 3,
+          "unit": "px"
+        }
+      ],
+      "changelog": [
+        "Thêm 12 khung mùa Valentine"
+      ]
+    },
+    {
+      "id": "pl-003",
+      "name": "Soft Beat Audio",
+      "category": "am-thanh",
+      "desc": "Gói âm thanh nhẹ: tiếng bấm nút, mở khung, thông báo — tổng hợp từ synth mềm, không ghi đè tệp hệ thống.",
+      "author": "LunaSound",
+      "version": "1.3.0",
+      "rating": 4.6,
+      "downloads": 41120,
+      "size": "8.9 MB",
+      "status": "beta",
+      "icon": "🎧",
+      "tags": [
+        "âm thanh",
+        "sfx",
+        "nhạc",
+        "sound"
+      ],
+      "accent": "#38bdf8",
+      "config": [
+        {
+          "key": "volume",
+          "label": "Âm lượng",
+          "type": "slider",
+          "min": 0,
+          "max": 100,
+          "default": 65,
+          "unit": "%"
+        },
+        {
+          "key": "haptic",
+          "label": "Rung phản hồi",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Thêm 4 hiệu ứng mới",
+        "Giảm dung lượng 18%"
+      ]
+    },
+    {
+      "id": "pl-004",
+      "name": "Quick Panel Widget",
+      "category": "tien-ich",
+      "desc": "Bảng điều khiển nhanh: ghim 6 thao tác yêu thích lên màn hình chính của ứng dụng, mở bằng một chạm.",
+      "author": "Peak Studio",
+      "version": "2.0.1",
+      "rating": 4.8,
+      "downloads": 76330,
+      "size": "1.4 MB",
+      "status": "online",
+      "icon": "🍭",
+      "tags": [
+        "widget",
+        "phím tắt",
+        "tiện ích",
+        "nhanh"
+      ],
+      "accent": "#ffc46b",
+      "config": [
+        {
+          "key": "rows",
+          "label": "Số hàng",
+          "type": "slider",
+          "min": 1,
+          "max": 3,
+          "default": 2
+        },
+        {
+          "key": "compact",
+          "label": "Thu gọn",
+          "type": "toggle",
+          "default": false
+        }
+      ],
+      "changelog": [
+        "Hỗ trợ Dynamic Island",
+        "Sửa lỗi mất trạng thái khi xoay màn hình"
+      ]
+    },
+    {
+      "id": "pl-005",
+      "name": "Photo Frame Studio",
+      "category": "tien-ich",
+      "desc": "Tạo khung ảnh, chèn sticker và chữ neon, xuất PNG trong suốt độ phân giải cao.",
+      "author": "Mia Design",
+      "version": "3.1.4",
+      "rating": 4.5,
+      "downloads": 55980,
+      "size": "22.1 MB",
+      "status": "online",
+      "icon": "🖼️",
+      "tags": [
+        "ảnh",
+        "khung",
+        "sticker",
+        "xuất png"
+      ],
+      "accent": "#8b9dff",
+      "config": [
+        {
+          "key": "quality",
+          "label": "Chất lượng xuất",
+          "type": "select",
+          "options": [
+            "Cao",
+            "Trung bình",
+            "Nhỏ gọn"
+          ],
+          "default": "Cao"
+        },
+        {
+          "key": "transparent",
+          "label": "Nền trong suốt",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Thêm 30 sticker"
+      ]
+    },
+    {
+      "id": "pl-006",
+      "name": "Battery Bloom",
+      "category": "he-thong",
+      "desc": "Hiển thị vòng pin dạng hoa nở, màu chuyển theo mức pin. Chỉ đọc thông số do hệ thống cung cấp.",
+      "author": "Peak Studio",
+      "version": "1.1.0",
+      "rating": 4.4,
+      "downloads": 22450,
+      "size": "860 KB",
+      "status": "online",
+      "icon": "🔋",
+      "tags": [
+        "pin",
+        "battery",
+        "hệ thống",
+        "vòng"
+      ],
+      "accent": "#34d399",
+      "config": [
+        {
+          "key": "animate",
+          "label": "Hiệu ứng nở",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "colorMode",
+          "label": "Chế độ màu",
+          "type": "select",
+          "options": [
+            "Theo mức pin",
+            "Cố định xanh ngọc",
+            "Tối giản"
+          ],
+          "default": "Theo mức pin"
+        }
+      ],
+      "changelog": [
+        "Sửa sai số khi sạc nhanh"
+      ]
+    },
+    {
+      "id": "pl-007",
+      "name": "Dark Velvet UI",
+      "category": "giao-dien",
+      "desc": "Bộ khung tối nhung: nền đen mịn, viền phát sáng xanh ngọc và chữ băng, dịu mắt khi dùng ban đêm.",
+      "author": "Nightowl",
+      "version": "1.6.3",
+      "rating": 4.8,
+      "downloads": 96700,
+      "size": "2.1 MB",
+      "status": "online",
+      "icon": "🌙",
+      "tags": [
+        "dark",
+        "tối",
+        "giao diện",
+        "nhung"
+      ],
+      "accent": "#3d9bff",
+      "config": [
+        {
+          "key": "contrast",
+          "label": "Tương phản",
+          "type": "slider",
+          "min": 0,
+          "max": 100,
+          "default": 70,
+          "unit": "%"
+        },
+        {
+          "key": "dim",
+          "label": "Giảm sáng viền",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Tinh chỉnh độ tương phản chữ"
+      ]
+    },
+    {
+      "id": "pl-008",
+      "name": "Heart Cursor Trail",
+      "category": "giao-dien",
+      "desc": "Vệt trái tim theo ngón tay khi vuốt, chọn được hình dạng, màu và mật độ hạt.",
+      "author": "LunaSound",
+      "version": "1.2.0",
+      "rating": 4.3,
+      "downloads": 15230,
+      "size": "640 KB",
+      "status": "beta",
+      "icon": "💗",
+      "tags": [
+        "hiệu ứng",
+        "trái tim",
+        "vuốt",
+        "giao diện"
+      ],
+      "accent": "#7ff5dc",
+      "config": [
+        {
+          "key": "density",
+          "label": "Mật độ",
+          "type": "slider",
+          "min": 4,
+          "max": 32,
+          "default": 14
+        },
+        {
+          "key": "shape",
+          "label": "Hình dạng",
+          "type": "select",
+          "options": [
+            "Trái tim",
+            "Sao",
+            "Bong bóng",
+            "Nơ"
+          ],
+          "default": "Trái tim"
+        }
+      ],
+      "changelog": [
+        "Mượt hơn trên màn 90Hz",
+        "Thêm tông màu ngọc"
+      ]
+    },
+    {
+      "id": "pl-009",
+      "name": "Nickname Styler",
+      "category": "nhan-vat",
+      "desc": "Trang trí tên hiển thị bằng ký tự đặc biệt, kèm xem trước trước khi lưu vào hồ sơ ứng dụng.",
+      "author": "Peak Studio",
+      "version": "2.2.5",
+      "rating": 4.6,
+      "downloads": 63400,
+      "size": "1.9 MB",
+      "status": "online",
+      "icon": "✒️",
+      "tags": [
+        "tên",
+        "nickname",
+        "ký tự",
+        "hồ sơ"
+      ],
+      "accent": "#ffc46b",
+      "config": [
+        {
+          "key": "font",
+          "label": "Kiểu chữ",
+          "type": "select",
+          "options": [
+            "Nghiêng",
+            "Đậm",
+            "Chữ nhỏ",
+            "Gothic"
+          ],
+          "default": "Nghiêng"
+        },
+        {
+          "key": "sparkle",
+          "label": "Gắn lấp lánh",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Thêm 20 kiểu chữ mới"
+      ]
+    },
+    {
+      "id": "pl-010",
+      "name": "Sound Visualizer",
+      "category": "am-thanh",
+      "desc": "Dải sóng màu ngọc – xanh biển hiển thị theo nhạc đang phát trong ứng dụng, không thu âm micro.",
+      "author": "Nightowl",
+      "version": "1.0.7",
+      "rating": 4.2,
+      "downloads": 11900,
+      "size": "1.1 MB",
+      "status": "offline",
+      "icon": "🎵",
+      "tags": [
+        "sóng",
+        "nhạc",
+        "âm thanh",
+        "visualizer"
+      ],
+      "accent": "#38bdf8",
+      "config": [
+        {
+          "key": "bars",
+          "label": "Số cột sóng",
+          "type": "slider",
+          "min": 8,
+          "max": 64,
+          "default": 24
+        },
+        {
+          "key": "mirror",
+          "label": "Đối xứng",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Tạm ẩn để bảo trì"
+      ]
+    },
+    {
+      "id": "pl-011",
+      "name": "Backup & Restore",
+      "category": "he-thong",
+      "desc": "Sao lưu toàn bộ cấu hình của panel thành một tệp JSON, khôi phục trên máy mới trong vài giây.",
+      "author": "Peak Studio",
+      "version": "2.4.0",
+      "rating": 4.9,
+      "downloads": 74120,
+      "size": "420 KB",
+      "status": "online",
+      "icon": "🗄️",
+      "tags": [
+        "sao lưu",
+        "khôi phục",
+        "json",
+        "hệ thống"
+      ],
+      "accent": "#94a3b8",
+      "config": [
+        {
+          "key": "auto",
+          "label": "Tự động sao lưu mỗi ngày",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "keep",
+          "label": "Số bản giữ lại",
+          "type": "slider",
+          "min": 1,
+          "max": 10,
+          "default": 5
+        }
+      ],
+      "changelog": [
+        "Nén dữ liệu trước khi lưu"
+      ]
+    },
+    {
+      "id": "pl-012",
+      "name": "Font Pack Sakura",
+      "category": "giao-dien",
+      "desc": "Gói font viết tay và font mảnh nhẹ cho tiêu đề, kèm bộ đệm dự phòng khi thiếu glyph.",
+      "author": "Mia Design",
+      "version": "1.4.1",
+      "rating": 4.5,
+      "downloads": 33900,
+      "size": "6.7 MB",
+      "status": "online",
+      "icon": "🌸",
+      "tags": [
+        "font",
+        "chữ",
+        "sakura",
+        "giao diện"
+      ],
+      "accent": "#5eead4",
+      "config": [
+        {
+          "key": "heading",
+          "label": "Font tiêu đề",
+          "type": "select",
+          "options": [
+            "Sakura Script",
+            "Mảnh nhẹ",
+            "Đậm tròn"
+          ],
+          "default": "Sakura Script"
+        },
+        {
+          "key": "fallback",
+          "label": "Dự phòng thiếu glyph",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Bổ sung dấu tiếng Việt"
+      ]
+    },
+    {
+      "id": "pl-013",
+      "name": "Gesture Shortcuts",
+      "category": "tien-ich",
+      "desc": "Gán thao tác vuốt hai ngón, chạm ba ngón để mở nhanh các mục trong ứng dụng.",
+      "author": "Nightowl",
+      "version": "1.9.0",
+      "rating": 4.1,
+      "downloads": 18760,
+      "size": "980 KB",
+      "status": "online",
+      "icon": "👆",
+      "tags": [
+        "cử chỉ",
+        "vuốt",
+        "phím tắt",
+        "tiện ích"
+      ],
+      "accent": "#60a5fa",
+      "config": [
+        {
+          "key": "sensitivity",
+          "label": "Độ nhạy",
+          "type": "slider",
+          "min": 1,
+          "max": 10,
+          "default": 6
+        },
+        {
+          "key": "enabled",
+          "label": "Bật cử chỉ",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "changelog": [
+        "Thêm cử chỉ chạm bốn ngón"
+      ]
+    },
+    {
+      "id": "pl-014",
+      "name": "Privacy Shield",
+      "category": "he-thong",
+      "desc": "Làm mờ ảnh xem trước khi ứng dụng vào nền, chặn chụp màn hình các màn hình nhạy cảm.",
+      "author": "Peak Studio",
+      "version": "2.1.2",
+      "rating": 4.7,
+      "downloads": 45200,
+      "size": "1.6 MB",
+      "status": "online",
+      "icon": "🛡️",
+      "tags": [
+        "riêng tư",
+        "bảo mật",
+        "che ảnh",
+        "hệ thống"
+      ],
+      "accent": "#fbbf24",
+      "config": [
+        {
+          "key": "blurOnBackground",
+          "label": "Làm mờ khi vào nền",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "blockCapture",
+          "label": "Chặn chụp màn hình",
+          "type": "toggle",
+          "default": false
+        }
+      ],
+      "changelog": [
+        "Sửa lỗi nhấp nháy khi chuyển app"
+      ]
+    }
+  ]
+}
