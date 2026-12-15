@@ -1,0 +1,112 @@
+name: Build App IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.4'
+
+      - name: Show build environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          swift --version
+          uname -m
+          echo "Workspace: $GITHUB_WORKSPACE"
+
+      - name: Verify project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in project.yml PeakLove/Info.plist build_ipa.sh sync_web.sh; do
+            if [[ ! -f "$GITHUB_WORKSPACE/$file" ]]; then
+              echo "::error::Thiếu file: $file (cần nằm ở thư mục gốc repository)"
+              echo "Các file liên quan tìm thấy:"
+              find "$GITHUB_WORKSPACE" \( -name project.yml -o -name Info.plist -o -name build_ipa.sh -o -name sync_web.sh \) -print
+              exit 1
+            fi
+          done
+          /usr/bin/plutil -lint "$GITHUB_WORKSPACE/PeakLove/Info.plist"
+
+      - name: Fix and validate AppIcon dimensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          ICON="$GITHUB_WORKSPACE/PeakLove/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+          CONTENTS="$GITHUB_WORKSPACE/PeakLove/Assets.xcassets/AppIcon.appiconset/Contents.json"
+
+          test -f "$ICON" || { echo "::error::Không tìm thấy $ICON"; exit 1; }
+          test -f "$CONTENTS" || { echo "::error::Không tìm thấy $CONTENTS"; exit 1; }
+
+          SIZE="$(sips -g pixelWidth -g pixelHeight "$ICON" | awk '/pixelWidth/ {w=$2} /pixelHeight/ {h=$2} END {print w "x" h}')"
+          if [[ "$SIZE" != "1024x1024" ]]; then
+            echo "[icon] Đang sửa kích thước $SIZE -> 1024x1024"
+            TMP="${ICON%.png}.resized.png"
+            sips -z 1024 1024 "$ICON" --out "$TMP" >/dev/null
+            mv "$TMP" "$ICON"
+          fi
+
+          FINAL_SIZE="$(sips -g pixelWidth -g pixelHeight "$ICON" | awk '/pixelWidth/ {w=$2} /pixelHeight/ {h=$2} END {print w "x" h}')"
+          [[ "$FINAL_SIZE" == "1024x1024" ]] || { echo "::error::AppIcon sai kích thước: $FINAL_SIZE"; exit 1; }
+          python3 - "$CONTENTS" <<'PY'
+          import json, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text())
+          listed = [entry.get("filename") for entry in data.get("images", []) if entry.get("idiom") == "universal"]
+          if "icon-1024.png" not in listed:
+              raise SystemExit("Contents.json chưa khai báo icon-1024.png cho idiom universal")
+          print("[icon] AppIcon hợp lệ: 1024x1024")
+          PY
+
+      - name: Install XcodeGen
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Build unsigned iOS app and package IPA
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          chmod +x build_ipa.sh sync_web.sh
+          ./build_ipa.sh
+
+      - name: Verify IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          IPA="$GITHUB_WORKSPACE/PeakLove.ipa"
+          test -s "$IPA" || { echo "::error::Không tạo được PeakLove.ipa"; exit 1; }
+          unzip -t "$IPA"
+          unzip -l "$IPA" | head -40
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeakLove-unsigned-IPA
+          path: PeakLove.ipa
+          if-no-files-found: error
+          retention-days: 30
