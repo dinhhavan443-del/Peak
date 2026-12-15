@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-# Build PeakLove.ipa từ project WKWebView (chạy trên macOS có Xcode + XcodeGen)
-#
-#   chmod +x ios/build_ipa.sh && ./ios/build_ipa.sh
-#
-# Không ký (máy không có tài khoản dev) → IPA "unsigned", cài bằng TrollStore /
-# Sideloadly / AltStore / Esign sau khi tự ký. Muốn ký bằng tài khoản Apple của bạn
-# thì đặt DEVELOPMENT_TEAM + bỏ CODE_SIGNING_ALLOWED=NO (xem README).
+# Build PeakLove.ipa từ project WKWebView (macOS + Xcode + XcodeGen)
 set -euo pipefail
+
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 
-echo "==> 1/4 đồng bộ giao diện HTML"
+echo "==> 1/5 đồng bộ giao diện HTML"
 ./sync_web.sh
 
-echo "==> 2/4 kiểm tra công cụ"
+echo "==> 2/5 kiểm tra Info.plist"
+INFO_PLIST="$HERE/PeakLove/Info.plist"
+if [ ! -f "$INFO_PLIST" ]; then
+  echo "LỖI: Không tìm thấy Info.plist tại: $INFO_PLIST" >&2
+  echo "Hãy bảo đảm thư mục PeakLove/Info.plist được commit lên GitHub." >&2
+  exit 1
+fi
+/usr/bin/plutil -lint "$INFO_PLIST"
+
+echo "==> 3/5 kiểm tra công cụ"
 if ! command -v xcodebuild >/dev/null 2>&1; then
   echo "LỖI: cần macOS + Xcode (xcodebuild)." >&2
   exit 1
@@ -23,34 +27,40 @@ if ! command -v xcodegen >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "==> 3/4 tạo project + build Release (arm64)"
-xcodegen generate --spec project.yml
-rm -rf build
+echo "==> 4/5 tạo project + build Release (arm64)"
+xcodegen generate --spec "$HERE/project.yml"
+rm -rf "$HERE/build"
 xcodebuild \
-  -project PeakLove.xcodeproj \
+  -project "$HERE/PeakLove.xcodeproj" \
   -scheme PeakLove \
   -configuration Release \
   -sdk iphoneos \
-  -derivedDataPath build \
+  -derivedDataPath "$HERE/build" \
   -destination 'generic/platform=iOS' \
+  INFOPLIST_FILE="$INFO_PLIST" \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY="" \
   build
 
-APP="build/Build/Products/Release-iphoneos/PeakLove.app"
+APP="$HERE/build/Build/Products/Release-iphoneos/PeakLove.app"
 if [ ! -d "$APP" ]; then
   echo "LỖI: không tìm thấy $APP" >&2
   exit 1
 fi
+if [ ! -f "$APP/Info.plist" ]; then
+  echo "LỖI: Xcode không tạo Info.plist trong PeakLove.app" >&2
+  exit 1
+fi
 
-echo "==> 4/4 đóng gói IPA"
+echo "==> 5/5 đóng gói IPA"
+cd "$HERE"
 rm -rf Payload PeakLove.ipa
 mkdir -p Payload
 cp -R "$APP" Payload/
-zip -qry PeakLove.ipa Payload
+/usr/bin/zip -qry PeakLove.ipa Payload
 rm -rf Payload
 
 echo ""
 echo "XONG → $HERE/PeakLove.ipa  ($(du -h PeakLove.ipa | cut -f1))"
-echo "Cài: TrollStore / Sideloadly / AltStore / Esign (tự ký nếu chưa ký)."
+echo "IPA unsigned; cần ký bằng công cụ phù hợp trước khi cài nếu thiết bị không hỗ trợ cài unsigned."
