@@ -1,0 +1,39 @@
+name: PeakLove
+options:
+  bundleIdPrefix: com.peaklove
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  minimumXcodeGenVersion: 2.35.0
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  PeakLove:
+    type: application
+    platform: iOS
+    sources:
+      - path: PeakLove
+        excludes:
+          - Info.plist
+          - www
+      - path: PeakLove/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: PeakLove/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.peaklove.panel
+        PRODUCT_NAME: PeakLove
+        MARKETING_VERSION: "2.4.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_STRICT_CONCURRENCY: minimal
+    dependencies:
+      - sdk: WebKit.framework
